@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Bambu · Yoga y más | Meditación & Bienestar</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #e9e2d6 0%, #d9cfc1 100%);
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      color: #2e241f;
+    }
+
+    .app-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .hero {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #4c3a2f, #2a4b3c);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 i {
+      background: none;
+      -webkit-background-clip: unset;
+      color: #7b9c6e;
+      margin: 0 8px;
+    }
+    .hero p {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #5f4c3b;
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    /* layout grid */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1rem;
+    }
+
+    /* glassmorphic cards - todos iguales */
+    .card {
+      background: rgba(250, 245, 238, 0.78);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 1.5rem 1.3rem 1.8rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05), 0 5px 12px rgba(0, 0, 0, 0.08);
+      transition: all 0.2s ease-in-out;
+      border: 1px solid rgba(255, 250, 240, 0.6);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      background: rgba(252, 248, 240, 0.88);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1.3rem;
+      border-left: 5px solid #c0a080;
+      padding-left: 0.9rem;
+      color: #3e2c21;
+    }
+    .card-title i {
+      color: #6f8f62;
+      font-size: 1.4rem;
+    }
+
+    /* timer display */
+    .timer-display {
+      background: #fef7ed;
+      border-radius: 4rem;
+      text-align: center;
+      padding: 1rem;
+      margin: 0.8rem 0 1rem;
+      box-shadow: inset 0 1px 5px rgba(0,0,0,0.02), 0 6px 12px rgba(0,0,0,0.05);
+    }
+    #timeLeft {
+      font-size: 4rem;
+      font-weight: 700;
+      font-feature-settings: "tnum";
+      font-variant-numeric: tabular-nums;
+      color: #3f2e24;
+    }
+    .minutes-picker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      margin: 0.6rem 0;
+      flex-wrap: wrap;
+    }
+    .preset-buttons {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin: 5px 0;
+    }
+    .preset {
+      background: #e7dfd4;
+      border: none;
+      padding: 5px 14px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #3e2c21;
+    }
+    .preset:hover {
+      background: #d2c0ae;
+    }
+    .timer-buttons, .breath-control {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin: 1rem 0 0.5rem;
+      flex-wrap: wrap;
+    }
+    /* botones unificados */
+    .btn {
+      border: none;
+      background: #f3ede5;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      color: #3e2c21;
+    }
+    .btn-primary {
+      background: #6f8f62;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #5c764f;
+      transform: scale(0.97);
+    }
+    .btn-secondary {
+      background: #ddd0c0;
+    }
+    .btn-secondary:hover {
+      background: #cbbeae;
+    }
+
+    /* círculo respiración */
+    .breath-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .circle-wrapper {
+      margin: 1rem 0;
+    }
+    .breath-circle {
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle at 30% 35%, #cfe2cf, #aec0a3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+      transition: transform 4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      cursor: pointer;
+    }
+    .breath-circle span {
+      font-size: 1.7rem;
+      font-weight: 600;
+      background: rgba(255,250,235,0.7);
+      backdrop-filter: blur(5px);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      color: #2c4b2f;
+    }
+
+    /* reproductor de música */
+    .music-player {
+      background: #f1ebdf;
+      border-radius: 2rem;
+      padding: 0.8rem;
+      margin-top: 1rem;
+      text-align: center;
+      width: 100%;
+    }
+    .music-player audio {
+      width: 100%;
+      border-radius: 40px;
+    }
+
+    /* yoga grid */
+    .yoga-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .pose-card {
+      background: #fefaf2;
+      border-radius: 1.3rem;
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border: 1px solid #ece1d2;
+    }
+    .pose-icon {
+      background: #ddebe0;
+      width: 48px;
+      height: 48px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: #557c46;
+    }
+    .pose-info h4 {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 3px;
+    }
+    .pose-info p {
+      font-size: 0.75rem;
+      color: #776653;
+    }
+
+    /* quotes & benefits */
+    .quote-box {
+      background: #e7dfd4;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      margin-top: 1rem;
+      text-align: center;
+      font-style: italic;
+      font-weight: 500;
+      transition: 0.2s;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .quote-text {
+      font-size: 1rem;
+      color: #3f2e24;
+    }
+    .quote-author {
+      font-size: 0.8rem;
+      margin-top: 8px;
+      color: #7b6b5a;
+    }
+    .benefits-list {
+      list-style: none;
+      margin: 0.7rem 0;
+    }
+    .benefits-list li {
+      margin: 8px 0;
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      font-size: 0.85rem;
+    }
+    .benefits-list i {
+      color: #729663;
+      width: 24px;
+    }
+
+    .guide-steps {
+      font-size: 0.85rem;
+      padding-left: 0.5rem;
+    }
+    .guide-steps p {
+      margin: 8px 0;
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+    }
+    hr {
+      margin: 12px 0;
+      border-color: #ddd0be;
+    }
+    .status-note {
+      background: #ede3d7;
+      border-radius: 30px;
+      padding: 6px;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+    .quote-footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #6b5846;
+      background: rgba(245, 235, 220, 0.7);
+      border-radius: 80px;
+      padding: 12px 20px;
+      backdrop-filter: blur(4px);
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* toast */
+    .notification-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2e3d2c;
+      color: #fef0e2;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: 500;
+      z-index: 1000;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 1.2rem;
+      }
+      #timeLeft {
+        font-size: 2.8rem;
+      }
+      .breath-circle {
+        width: 150px;
+        height: 150px;
+      }
+      .notification-toast {
+        white-space: normal;
+        font-size: 0.8rem;
+        width: 90%;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="hero">
+    <h1><i class="fas fa-leaf"></i> Bambu · Yoga y más <i class="fas fa-spa"></i></h1>
+    <p>meditación · respiración consciente · yoga asanas</p>
+  </div>
+
+  <div class="dashboard">
+    <!-- ========== CARD 1: MEDITACIÓN + GUÍA ========== -->
+    <div class="card">
+      <div class="card-title"><i class="fas fa-clock"></i><span>Meditación</span></div>
+      <div class="timer-display">
+        <div id="timeLeft">05:00</div>
+      </div>
+      <div class="minutes-picker">
+        <label><i class="far fa-hourglass-half"></i> Minutos:</label>
+        <input type="number" id="minutesInput" min="1" max="99" value="5" step="1">
+        <div class="preset-buttons">
+          <button class="preset" data-min="3">3 min</button>
+          <button class="preset" data-min="5">5 min</button>
+          <button class="preset" data-min="10">10 min</button>
+          <button class="preset" data-min="15">15 min</button>
+        </div>
+      </div>
+      <div class="timer-buttons">
+        <button id="startTimerBtn" class="btn btn-primary"><i class="fas fa-play"></i> Empezar</button>
+        <button id="pauseTimerBtn" class="btn btn-secondary"><i class="fas fa-pause"></i> Pausa</button>
+        <button id="resetTimerBtn" class="btn btn-secondary"><i class="fas fa-undo-alt"></i> Reiniciar</button>
+      </div>
+      <hr>
+      <div class="guide-steps">
+        <p><i class="fas fa-seedling"></i> <strong>Cómo meditar:</strong></p>
+        <p><i class="fas fa-check-circle"></i> Postura cómoda, espalda erguida</p>
+        <p><i class="fas fa-check-circle"></i> Concéntrate en la respiración natural</p>
+        <p><i class="fas fa-check-circle"></i> Cuando divagues, vuelve suavemente</p>
+        <p><i class="fas fa-check-circle"></i> Comienza con 5-10 minutos diarios</p>
+      </div>
+    </div>
+
+    <!-- ========== CARD 2: PRANAYAMA + MÚSICA ========== -->
+    <div class="card">
+      <div class="card-title"><i class="fas fa-lungs"></i><span>Respiración & Música</span></div>
+      <div class="breath-zone">
+        <div class="circle-wrapper">
+          <div id="breathCircle" class="breath-circle" style="transform: scale(1);">
+            <span id="breathText">Inhala</span>
+          </div>
+        </div>
+        <div class="breath-control">
+          <button id="startBreathBtn" class="btn btn-primary"><i class="fas fa-play-circle"></i> Ciclo 4s-4s</button>
+          <button id="stopBreathBtn" class="btn btn-secondary"><i class="fas fa-stop-circle"></i> Detener</button>
+        </div>
+        <div class="status-note" style="margin-top: 0.5rem; width:100%;">
+          <i class="fas fa-info-circle"></i> Técnica 4-7-8 antiestrés: 
+          <a href="#" id="activate478" style="color:#5c764f; font-weight:600;">▶ Activar</a>
+        </div>
+        <div class="music-player">
+          <i class="fas fa-head-side-medical"></i> Ambiente relajante<br>
+          <audio id="ambientAudio" loop controls>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            Tu navegador no soporta audio.
+          </audio>
+          <small>Música para meditación y yoga</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== CARD 3: YOGA ASANAS ========== -->
+    <div class="card">
+      <div class="card-title"><i class="fas fa-praying-hands"></i><span>Yoga Esencial</span></div>
+      <div class="yoga-grid">
+        <div class="pose-card"><div class="pose-icon"><i class="fas fa-mountain"></i></div><div class="pose-info"><h4>Tadasana · Montaña</h4><p>Fortalece y centra. Postura base</p></div></div>
+        <div class="pose-card"><div class="pose-icon"><i class="fas fa-dog"></i></div><div class="pose-info"><h4>Adho Mukha Svanasana</h4><p>Perro boca abajo: estira espalda</p></div></div>
+        <div class="pose-card"><div class="pose-icon"><i class="fas fa-tree"></i></div><div class="pose-info"><h4>Vrksasana · Árbol</h4><p>Equilibrio y conexión con la tierra</p></div></div>
+        <div class="pose-card"><div class="pose-icon"><i class="fas fa-child"></i></div><div class="pose-info"><h4>Balasana · Niño</h4><p>Postura restaurativa, alivia estrés</p></div></div>
+      </div>
+      <div class="status-note" style="margin-top: 8px;">
+        <i class="fas fa-hand-peace"></i> Respira profundo en cada postura
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SEGUNDA FILA: BENEFICIOS + CITAS + GUÍA PRÁCTICA ========== -->
+  <div class="dashboard" style="margin-top: 1.5rem;">
+    <!-- Beneficios científicos -->
+    <div class="card">
+      <div class="card-title"><i class="fas fa-brain"></i><span>Beneficios</span></div>
+      <ul class="benefits-list">
+        <li><i class="fas fa-check-circle"></i> Reduce ansiedad y la reactividad emocional</li>
+        <li><i class="fas fa-check-circle"></i> Mejora la concentración y memoria</li>
+        <li><i class="fas fa-check-circle"></i> Fortalece la corteza prefrontal</li>
+        <li><i class="fas fa-check-circle"></i> Disminuye el estrés crónico</li>
+        <li><i class="fas fa-check-circle"></i> Ayuda a regular la presión arterial</li>
+      </ul>
+      <div class="quote-box">
+        <i class="fas fa-quote-left" style="opacity:0.6;"></i>
+        <div class="quote-text">"La mente lo es todo. En lo que pienses, eso te convertirás."</div>
+        <div class="quote-author">— Buda</div>
+      </div>
+    </div>
+
+    <!-- Frases inspiracionales (carrousel manual) -->
+    <div class="card">
+      <div class="card-title"><i class="fas fa-feather-alt"></i><span>Sabiduría</span></div>
+      <div id="inspirationalQuote" class="quote-box" style="min-height: 130px;">
+        <div class="quote-text">"La verdadera calma no es ausencia de ruido, sino presencia de consciencia."</div>
+        <div class="quote-author">— Bambu</div>
+      </div>
+      <button id="refreshQuoteBtn" class="btn btn-secondary" style="align-self: center; margin-top: 12px;"><i class="fas fa-sync-alt"></i> Nueva frase</button>
+      <div style="margin-top: 16px;">
+        <p style="font-weight:600; font-size:0.85rem;"><i class="fas fa-lightbulb"></i> ¿Sabías que...?</p>
+        <p style="font-size:0.82rem;">4 semanas de mindfulness mejoran la atención sostenida y reducen la rumiación mental.</p>
+      </div>
+    </div>
+
+    <!-- Guía completa diaria -->
+    <div class="card">
+      <div class="card-title"><i class="fas fa-book-open"></i><span>Guía práctica</span></div>
+      <div class="guide-steps">
+        <p><i class="fas fa-sun"></i> <strong>Rutina sugerida (15 min diarios):</strong></p>
+        <p>🌅 1. Meditación con timer (5 min)</p>
+        <p>🧘 2. Respiración 4-7-8 o cuadrada (3 min)</p>
+        <p>🧘‍♀️ 3. 3 posturas de yoga suaves (5 min)</p>
+        <p>💭 4. Cierra con gratitud y una respiración profunda</p>
+      </div>
+      <hr>
+      <div>
+        <p><i class="fas fa-hand-holding-heart"></i> <strong>Consejos extra:</strong></p>
+        <p class="guide-steps" style="padding-left: 0;">✔ Usa ropa cómoda y espacio tranquilo.<br>
+        ✔ La respiración alternada (Nadi Shodhana) equilibra hemisferios.<br>
+        ✔ Evita distracciones digitales durante la práctica.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-footer">
+    <i class="fas fa-om"></i> Bambu · Yoga y más — Tu espacio de calma interior.
+  </div>
+  <div id="toastMsg" class="notification-toast"></div>
+</div>
+
+<script>
+  (function() {
+    // ---------- MEDITATION TIMER ----------
+    let timerInterval = null;
+    let remainingSeconds = 300;
+    let isTimerRunning = false;
+    const timeLeftDiv = document.getElementById('timeLeft');
+    const minutesInput = document.getElementById('minutesInput');
+    const startBtn = document.getElementById('startTimerBtn');
+    const pauseBtn = document.getElementById('pauseTimerBtn');
+    const resetBtn = document.getElementById('resetTimerBtn');
+    const presetBtns = document.querySelectorAll('.preset');
+
+    let audioCtx = null;
+    function initAudio() {
+      if (audioCtx) return;
+      try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      } catch(e) {}
+    }
+
+    function playBellTone() {
+      if (!audioCtx) { initAudio(); if (!audioCtx) return; }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.type = 'sine';
+      osc.frequency.value = 523.25;
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+      osc.start();
+      osc.stop(now + 1.6);
+    }
+
+    function updateDisplay() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      timeLeftDiv.innerText = `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+    }
+    function setRemainingFromMinutes() {
+      let mins = parseInt(minutesInput.value,10);
+      if (isNaN(mins)) mins = 5;
+      mins = Math.min(99, Math.max(1,mins));
+      remainingSeconds = mins*60;
+      updateDisplay();
+    }
+    function stopTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      isTimerRunning = false;
+      timerInterval = null;
+    }
+    function startTimer() {
+      if (isTimerRunning) return;
+      if (remainingSeconds <= 0) setRemainingFromMinutes();
+      isTimerRunning = true;
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateDisplay();
+          if (remainingSeconds === 0) {
+            stopTimer();
+            showToast("🧘 Meditación completa · Paz interior ✨");
+            playBellTone();
+          }
+        } else { stopTimer(); }
+      }, 1000);
+    }
+    function pauseTimer() { stopTimer(); }
+    function resetTimer() { stopTimer(); setRemainingFromMinutes(); }
+    startBtn.addEventListener('click', () => { initAudio(); if(audioCtx && audioCtx.state==='suspended') audioCtx.resume(); startTimer(); });
+    pauseBtn.addEventListener('click', pauseTimer);
+    resetBtn.addEventListener('click', resetTimer);
+    minutesInput.addEventListener('change', () => { if(!isTimerRunning) setRemainingFromMinutes(); });
+    presetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        let m = parseInt(btn.dataset.min,10);
+        if(m) { minutesInput.value = m; if(!isTimerRunning) setRemainingFromMinutes(); }
+      });
+    });
+    setRemainingFromMinutes();
+
+    // ---------- RESPIRACIÓN GUIADA (ciclo 4s-4s y 4-7-8) ----------
+    const breathCircle = document.getElementById('breathCircle');
+    const breathSpan = document.getElementById('breathText');
+    let breathInterval = null;
+    let currentPhase = 'inhale';
+
+    function setBreathState(phase) {
+      if (phase === 'inhale') {
+        breathCircle.style.transform = 'scale(1.42)';
+        breathSpan.innerText = 'Inhala';
+      } else {
+        breathCircle.style.transform = 'scale(1)';
+        breathSpan.innerText = 'Exhala';
+      }
+    }
+    function stopBreathing() {
+      if (breathInterval) clearInterval(breathInterval);
+      breathInterval = null;
+      breathCircle.style.transform = 'scale(1)';
+      breathSpan.innerText = 'Respira';
+    }
+    function startStandardBreathing(inhaleSec=4, exhaleSec=4) {
+      stopBreathing();
+      currentPhase = 'inhale';
+      setBreathState('inhale');
+      breathInterval = setInterval(() => {
+        if (currentPhase === 'inhale') {
+          currentPhase = 'exhale';
+          setBreathState('exhale');
+        } else {
+          currentPhase = 'inhale';
+          setBreathState('inhale');
+        }
+      }, inhaleSec * 1000);
+    }
+    function startBox478() {
+      stopBreathing();
+      breathSpan.innerText = '4s Inhala...';
+      breathCircle.style.transform = 'scale(1.3)';
+      let step = 0;
+      breathInterval = setInterval(() => {
+        if (step === 0) { breathSpan.innerText = 'Inhala 4s'; breathCircle.style.transform = 'scale(1.4)'; step++; }
+        else if (step === 1) { breathSpan.innerText = 'Retén 7s'; breathCircle.style.transform = 'scale(1.5)'; step++; }
+        else if (step === 2) { breathSpan.innerText = 'Exhala 8s'; breathCircle.style.transform = 'scale(1)'; step++; }
+        else { step = 0; breathSpan.innerText = 'Inhala 4s'; breathCircle.style.transform = 'scale(1.4)'; }
+      }, 1000);
+      setTimeout(() => {
+        if (breathInterval) {
+          clearInterval(breathInterval);
+          startStandardBreathing(4,4);
+          breathSpan.innerText = 'Inhala';
+        }
+      }, 19000);
+    }
+
+    document.getElementById('startBreathBtn').addEventListener('click', () => startStandardBreathing(4,4));
+    document.getElementById('stopBreathBtn').addEventListener('click', stopBreathing);
+    document.getElementById('activate478').addEventListener('click', (e) => {
+      e.preventDefault();
+      startBox478();
+      showToast("Técnica 4-7-8 activada · reduce ansiedad", 2500);
+    });
+    breathCircle.style.transition = 'transform 4s cubic-bezier(0.2,0.9,0.4,1.1)';
+
+    // ---------- CITAS INSPIRACIONALES ----------
+    const quotes = [
+      { text: "“El bambú que se dobla es más fuerte que el roble que resiste.”", author: "Proverbio japonés" },
+      { text: "“No puedes detener las olas, pero puedes aprender a surfear.”", author: "Jon Kabat-Zinn" },
+      { text: "“La meditación es el arte de hacer nada, y hacerlo perfectamente.”", author: "Bambu" },
+      { text: "“Cada respiración es un nuevo comienzo.”", author: "Thich Nhat Hanh" },
+      { text: "“El yoga es el viaje del yo, hacia el yo, a través del yo.”", author: "Bhagavad Gita" },
+      { text: "“Dondequiera que estés, sé completamente presente.”", author: "Eckhart Tolle" }
+    ];
+    const quoteDiv = document.getElementById('inspirationalQuote');
+    function updateQuoteRandom() {
+      const rand = Math.floor(Math.random() * quotes.length);
+      const q = quotes[rand];
+      quoteDiv.innerHTML = `<div class="quote-text">${q.text}</div><div class="quote-author">— ${q.author}</div>`;
+    }
+    document.getElementById('refreshQuoteBtn').addEventListener('click', updateQuoteRandom);
+    updateQuoteRandom();
+
+    // ---------- AUDIO + TOAST ----------
+    const ambientAudio = document.getElementById('ambientAudio');
+    if (ambientAudio) ambientAudio.volume = 0.4;
+
+    function showToast(msg, duration=2600) {
+      const toast = document.getElementById('toastMsg');
+      toast.innerText = msg;
+      toast.style.opacity = '1';
+      setTimeout(() => toast.style.opacity = '0', duration);
+    }
+
+    // activar audio context al primer clic
+    const allButtons = [startBtn, resetBtn, document.getElementById('startBreathBtn'), document.getElementById('activate478')];
+    allButtons.forEach(btn => {
+      if(btn) btn.addEventListener('click', () => { if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); else initAudio(); });
+    });
+    showToast("🌿 Bambu · Yoga y más · Bienvenid@ a tu santuario", 3000);
+  })();
+</script>
+</body>
+</html>
